@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'app_backup.dart';
 import 'film_format.dart';
 import 'film_stock.dart';
+import 'shared_gear_dir.dart';
 
 /// Case-insensitive mount equality. Empty mounts never match.
 bool sameLensMount(String? a, String? b) {
@@ -554,13 +554,7 @@ class GearStore {
 
   static final ValueNotifier<int> revision = ValueNotifier<int>(0);
 
-  static Future<Directory> _dir() async {
-    final dir = await getApplicationSupportDirectory();
-    if (!await dir.exists()) {
-      await dir.create(recursive: true);
-    }
-    return dir;
-  }
+  static Future<Directory> _dir() => sharedGearDirectory();
 
   static Future<File> _file(String name) async {
     final dir = await _dir();

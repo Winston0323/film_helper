@@ -2,10 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Color;
 
-import 'package:path_provider/path_provider.dart';
-
 import 'app_backup.dart';
 import 'film_format.dart';
+import 'shared_gear_dir.dart';
 
 /// Roll size: 135, 120, or Instax pack film.
 enum FilmType {
@@ -578,6 +577,16 @@ class PopularFilms {
       motionPicture: true,
     ),
     FilmCatalogEntry(
+      iconKey: 'kodak-vision3-200t',
+      name: 'Kodak Vision3 200T (5213)',
+      iso: 200,
+      formats: _both,
+      category: FilmCategory.colorNegative,
+      brand: FilmBrand.kodak,
+      balance: FilmBalance.tungsten,
+      motionPicture: true,
+    ),
+    FilmCatalogEntry(
       iconKey: 'kodak-vision3-500t',
       name: 'Kodak Vision3 500T (5219)',
       iso: 500,
@@ -720,10 +729,7 @@ class FilmStockStore {
   static const String _fileName = 'films.json';
 
   static Future<File> _file() async {
-    final dir = await getApplicationSupportDirectory();
-    if (!await dir.exists()) {
-      await dir.create(recursive: true);
-    }
+    final dir = await sharedGearDirectory();
     return File('${dir.path}${Platform.pathSeparator}$_fileName');
   }
 
